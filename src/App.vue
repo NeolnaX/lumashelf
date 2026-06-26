@@ -23,7 +23,7 @@ function logout() {
         <span class="brand-mark">L</span>
         <div>
           <strong>LumaShelf</strong>
-          <small>数字书架</small>
+          <small>Personal Library</small>
         </div>
       </div>
       <div class="identity-panel">

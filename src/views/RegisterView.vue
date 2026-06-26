@@ -28,6 +28,11 @@ async function submit() {
 
 <template>
   <section class="auth-page">
+    <div class="auth-copy">
+      <span>LumaShelf</span>
+      <h1>创建一个轻量、现代的资料管理工作台</h1>
+      <p>第一个注册用户会自动成为管理员，后续用户默认为普通用户。</p>
+    </div>
     <div class="auth-card">
       <h1>创建账号</h1>
       <p>注册后即可管理自己的资料收藏</p>

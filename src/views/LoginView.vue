@@ -28,9 +28,14 @@ async function submit() {
 
 <template>
   <section class="auth-page">
+    <div class="auth-copy">
+      <span>LumaShelf</span>
+      <h1>把学习资料整理成清晰的个人数字书架</h1>
+      <p>统一管理图书、课程、文章和影音资料，支持角色权限、状态跟踪和管理员后台。</p>
+    </div>
     <div class="auth-card">
-      <h1>LumaShelf</h1>
-      <p>登录个人数字书架管理系统</p>
+      <h1>欢迎回来</h1>
+      <p>登录后继续管理你的收藏资料</p>
       <el-form label-position="top" @submit.prevent="submit">
         <el-form-item label="用户名">
           <el-input v-model="form.username" placeholder="请输入用户名" />

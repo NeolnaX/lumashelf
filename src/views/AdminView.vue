@@ -66,18 +66,22 @@ onMounted(loadAdminData);
 
     <div class="stats-grid">
       <div class="stat-card">
+        <i class="stat-dot dot-blue"></i>
         <span>用户数量</span>
         <strong>{{ users.length }}</strong>
       </div>
       <div class="stat-card">
+        <i class="stat-dot dot-teal"></i>
         <span>收藏总数</span>
         <strong>{{ items.length }}</strong>
       </div>
       <div class="stat-card">
+        <i class="stat-dot dot-green"></i>
         <span>管理员数量</span>
         <strong>{{ adminCount }}</strong>
       </div>
       <div class="stat-card">
+        <i class="stat-dot dot-red"></i>
         <span>禁用账号</span>
         <strong>{{ disabledCount }}</strong>
       </div>

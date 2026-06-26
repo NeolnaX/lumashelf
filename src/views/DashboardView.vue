@@ -39,18 +39,22 @@ onMounted(async () => {
 
     <div class="stats-grid">
       <div class="stat-card">
+        <i class="stat-dot dot-blue"></i>
         <span>收藏总数</span>
         <strong>{{ stats.total }}</strong>
       </div>
       <div class="stat-card">
+        <i class="stat-dot dot-teal"></i>
         <span>进行中</span>
         <strong>{{ stats.reading }}</strong>
       </div>
       <div class="stat-card">
+        <i class="stat-dot dot-green"></i>
         <span>已完成</span>
         <strong>{{ stats.done }}</strong>
       </div>
       <div class="stat-card">
+        <i class="stat-dot dot-red"></i>
         <span>高优先级</span>
         <strong>{{ stats.high }}</strong>
       </div>
