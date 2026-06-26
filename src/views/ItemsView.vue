@@ -16,6 +16,7 @@ const form = reactive<ItemPayload>({
   type: '图书',
   status: '想看',
   rating: 0,
+  cover_url: '',
   priority: '普通',
   source_url: '',
   finish_date: '',
@@ -44,6 +45,7 @@ function resetForm() {
     type: '图书',
     status: '想看',
     rating: 0,
+    cover_url: '',
     priority: '普通',
     source_url: '',
     finish_date: '',
@@ -63,6 +65,7 @@ function openEdit(item: ShelfItem) {
     type: item.type,
     status: item.status,
     rating: item.rating,
+    cover_url: item.cover_url || '',
     priority: item.priority || '普通',
     source_url: item.source_url || '',
     finish_date: item.finish_date || '',
@@ -124,6 +127,14 @@ onMounted(loadItems);
       </div>
 
       <el-table v-loading="loading" :data="items" empty-text="暂无收藏">
+        <el-table-column label="封面" width="86">
+          <template #default="{ row }">
+            <div class="cover-thumb">
+              <img v-if="row.cover_url" :src="row.cover_url" :alt="row.title" />
+              <span v-else>{{ row.type.slice(0, 1) }}</span>
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column prop="title" label="标题" min-width="180" />
         <el-table-column prop="type" label="类型" width="100" />
         <el-table-column prop="status" label="状态" width="110" />
@@ -152,6 +163,15 @@ onMounted(loadItems);
 
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="620px">
       <el-form label-position="top">
+        <div class="editor-layout">
+          <div class="cover-preview">
+            <img v-if="form.cover_url" :src="form.cover_url" alt="封面预览" />
+            <div v-else>
+              <span>{{ form.type.slice(0, 1) }}</span>
+              <small>封面预览</small>
+            </div>
+          </div>
+          <div>
         <el-form-item label="标题">
           <el-input v-model="form.title" placeholder="例如：深入浅出 Vue.js" />
         </el-form-item>
@@ -176,6 +196,9 @@ onMounted(loadItems);
         <el-form-item label="评分">
           <el-rate v-model="form.rating" />
         </el-form-item>
+        <el-form-item label="封面图片 URL">
+          <el-input v-model="form.cover_url" placeholder="https://example.com/cover.jpg" />
+        </el-form-item>
         <el-form-item label="来源链接">
           <el-input v-model="form.source_url" placeholder="https://example.com" />
         </el-form-item>
@@ -190,6 +213,8 @@ onMounted(loadItems);
         <el-form-item label="备注">
           <el-input v-model="form.note" type="textarea" :rows="3" />
         </el-form-item>
+          </div>
+        </div>
       </el-form>
       <template #footer>
         <el-button @click="dialogVisible = false">取消</el-button>

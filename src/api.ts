@@ -14,6 +14,7 @@ export interface ShelfItem {
   type: string;
   status: string;
   rating: number;
+  cover_url: string;
   priority: string;
   source_url: string;
   finish_date: string;
@@ -27,6 +28,7 @@ export interface ItemPayload {
   type: string;
   status: string;
   rating: number;
+  cover_url: string;
   priority: string;
   source_url: string;
   finish_date: string;

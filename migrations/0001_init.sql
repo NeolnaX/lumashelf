@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS items (
   type TEXT NOT NULL,
   status TEXT NOT NULL,
   rating INTEGER NOT NULL DEFAULT 0,
+  cover_url TEXT,
   priority TEXT NOT NULL DEFAULT '普通',
   source_url TEXT,
   finish_date TEXT,

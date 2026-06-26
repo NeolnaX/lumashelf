@@ -74,17 +74,33 @@ onMounted(async () => {
 
       <div class="content-card">
         <h2>重点收藏</h2>
-        <el-table :data="focusItems" empty-text="暂无高优先级收藏">
-          <el-table-column prop="title" label="标题" min-width="160" />
-          <el-table-column prop="status" label="状态" width="100" />
-          <el-table-column prop="finish_date" label="完成日期" width="120" />
-        </el-table>
+        <div v-if="focusItems.length" class="shelf-strip">
+          <div v-for="item in focusItems" :key="item.id" class="shelf-item">
+            <div class="cover-thumb cover-large">
+              <img v-if="item.cover_url" :src="item.cover_url" :alt="item.title" />
+              <span v-else>{{ item.type.slice(0, 1) }}</span>
+            </div>
+            <div>
+              <strong>{{ item.title }}</strong>
+              <small>{{ item.type }} / {{ item.status }}</small>
+            </div>
+          </div>
+        </div>
+        <el-empty v-else description="暂无高优先级收藏" />
       </div>
     </div>
 
     <div class="content-card">
       <h2>最近收藏</h2>
       <el-table :data="items.slice(0, 6)" empty-text="暂无收藏，请先新增条目">
+        <el-table-column label="封面" width="86">
+          <template #default="{ row }">
+            <div class="cover-thumb">
+              <img v-if="row.cover_url" :src="row.cover_url" :alt="row.title" />
+              <span v-else>{{ row.type.slice(0, 1) }}</span>
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column prop="title" label="标题" min-width="180" />
         <el-table-column prop="type" label="类型" width="110" />
         <el-table-column prop="status" label="状态" width="110" />

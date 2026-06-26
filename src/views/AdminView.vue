@@ -129,6 +129,14 @@ onMounted(loadAdminData);
 
         <el-tab-pane label="全站收藏管理" name="items">
           <el-table :data="items" empty-text="暂无收藏">
+            <el-table-column label="封面" width="86">
+              <template #default="{ row }">
+                <div class="cover-thumb">
+                  <img v-if="row.cover_url" :src="row.cover_url" :alt="row.title" />
+                  <span v-else>{{ row.type.slice(0, 1) }}</span>
+                </div>
+              </template>
+            </el-table-column>
             <el-table-column prop="title" label="标题" min-width="180" />
             <el-table-column prop="username" label="所属用户" width="130" />
             <el-table-column prop="type" label="类型" width="100" />
