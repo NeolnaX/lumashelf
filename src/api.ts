@@ -14,6 +14,9 @@ export interface ShelfItem {
   type: string;
   status: string;
   rating: number;
+  priority: string;
+  source_url: string;
+  finish_date: string;
   note: string;
   created_at: string;
   updated_at: string;
@@ -24,6 +27,9 @@ export interface ItemPayload {
   type: string;
   status: string;
   rating: number;
+  priority: string;
+  source_url: string;
+  finish_date: string;
   note: string;
 }
 
@@ -72,5 +78,7 @@ export const api = {
     request<{ item: ShelfItem }>(`/api/items/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
   deleteItem: (id: number) => request<{ ok: true }>(`/api/items/${id}`, { method: 'DELETE' }),
   adminUsers: () => request<{ users: User[] }>('/api/admin/users'),
-  adminItems: () => request<{ items: ShelfItem[] }>('/api/admin/items')
+  adminItems: () => request<{ items: ShelfItem[] }>('/api/admin/items'),
+  updateUser: (id: number, body: { role: 'user' | 'admin'; disabled: boolean }) =>
+    request<{ user: User }>(`/api/admin/users/${id}`, { method: 'PUT', body: JSON.stringify(body) })
 };

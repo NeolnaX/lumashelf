@@ -26,12 +26,20 @@ const itemSchema = z.object({
   type: z.enum(['图书', '课程', '电影', '文章']),
   status: z.enum(['想看', '进行中', '已完成']),
   rating: z.number().int().min(0).max(5),
+  priority: z.enum(['低', '普通', '高']).optional().default('普通'),
+  source_url: z.string().max(300).optional().default(''),
+  finish_date: z.string().max(20).optional().default(''),
   note: z.string().max(500).optional().default('')
 });
 
 const authSchema = z.object({
   username: z.string().min(3).max(24),
   password: z.string().min(6).max(48)
+});
+
+const userUpdateSchema = z.object({
+  role: z.enum(['user', 'admin']),
+  disabled: z.boolean()
 });
 
 app.use('*', cors());
@@ -61,6 +69,9 @@ async function ensureSchema(db: D1Database) {
         type TEXT NOT NULL,
         status TEXT NOT NULL,
         rating INTEGER NOT NULL DEFAULT 0,
+        priority TEXT NOT NULL DEFAULT '普通',
+        source_url TEXT,
+        finish_date TEXT,
         note TEXT,
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -71,6 +82,11 @@ async function ensureSchema(db: D1Database) {
   await db.prepare('CREATE INDEX IF NOT EXISTS idx_items_user_id ON items(user_id)').run();
   await db.prepare('CREATE INDEX IF NOT EXISTS idx_items_type ON items(type)').run();
   await db.prepare('CREATE INDEX IF NOT EXISTS idx_items_status ON items(status)').run();
+  const columns = await db.prepare('PRAGMA table_info(items)').all<{ name: string }>();
+  const names = new Set(columns.results.map((column) => column.name));
+  if (!names.has('priority')) await db.prepare("ALTER TABLE items ADD COLUMN priority TEXT NOT NULL DEFAULT '普通'").run();
+  if (!names.has('source_url')) await db.prepare('ALTER TABLE items ADD COLUMN source_url TEXT').run();
+  if (!names.has('finish_date')) await db.prepare('ALTER TABLE items ADD COLUMN finish_date TEXT').run();
   schemaReady = true;
 }
 
@@ -233,10 +249,10 @@ app.post('/items', zValidator('json', itemSchema), async (c) => {
   const user = c.get('user');
   const body = c.req.valid('json');
   const result = await c.env.DB.prepare(
-    `INSERT INTO items (user_id, title, type, status, rating, note, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)`
+    `INSERT INTO items (user_id, title, type, status, rating, priority, source_url, finish_date, note, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)`
   )
-    .bind(user.id, body.title, body.type, body.status, body.rating, body.note)
+    .bind(user.id, body.title, body.type, body.status, body.rating, body.priority, body.source_url, body.finish_date, body.note)
     .run();
   const item = await c.env.DB.prepare('SELECT * FROM items WHERE id = ?').bind(result.meta.last_row_id).first();
   return c.json({ item }, 201);
@@ -256,10 +272,10 @@ app.put('/items/:id', zValidator('json', itemSchema), async (c) => {
   const body = c.req.valid('json');
   const result = await c.env.DB.prepare(
     `UPDATE items
-     SET title = ?, type = ?, status = ?, rating = ?, note = ?, updated_at = CURRENT_TIMESTAMP
+     SET title = ?, type = ?, status = ?, rating = ?, priority = ?, source_url = ?, finish_date = ?, note = ?, updated_at = CURRENT_TIMESTAMP
      WHERE id = ? AND user_id = ?`
   )
-    .bind(body.title, body.type, body.status, body.rating, body.note, id, user.id)
+    .bind(body.title, body.type, body.status, body.rating, body.priority, body.source_url, body.finish_date, body.note, id, user.id)
     .run();
   if (!result.meta.changes) return c.json({ message: '收藏不存在' }, 404);
   const item = await c.env.DB.prepare('SELECT * FROM items WHERE id = ?').bind(id).first();
@@ -293,6 +309,21 @@ app.get('/admin/items', async (c) => {
      ORDER BY items.updated_at DESC`
   ).all();
   return c.json({ items: results });
+});
+
+app.put('/admin/users/:id', zValidator('json', userUpdateSchema), async (c) => {
+  const current = c.get('user');
+  const id = Number(c.req.param('id'));
+  const body = c.req.valid('json');
+  if (current.id === id && (body.disabled || body.role !== 'admin')) {
+    return c.json({ message: '不能降低或禁用当前管理员账号' }, 400);
+  }
+  const result = await c.env.DB.prepare('UPDATE users SET role = ?, disabled = ? WHERE id = ?')
+    .bind(body.role, body.disabled ? 1 : 0, id)
+    .run();
+  if (!result.meta.changes) return c.json({ message: '用户不存在' }, 404);
+  const user = await getUserById(c.env.DB, id);
+  return c.json({ user });
 });
 
 app.notFound((c) => c.json({ message: '接口不存在' }, 404));

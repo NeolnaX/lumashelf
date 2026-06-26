@@ -16,6 +16,9 @@ const form = reactive<ItemPayload>({
   type: '图书',
   status: '想看',
   rating: 0,
+  priority: '普通',
+  source_url: '',
+  finish_date: '',
   note: ''
 });
 
@@ -36,7 +39,16 @@ async function loadItems() {
 
 function resetForm() {
   editingId.value = null;
-  Object.assign(form, { title: '', type: '图书', status: '想看', rating: 0, note: '' });
+  Object.assign(form, {
+    title: '',
+    type: '图书',
+    status: '想看',
+    rating: 0,
+    priority: '普通',
+    source_url: '',
+    finish_date: '',
+    note: ''
+  });
 }
 
 function openCreate() {
@@ -51,6 +63,9 @@ function openEdit(item: ShelfItem) {
     type: item.type,
     status: item.status,
     rating: item.rating,
+    priority: item.priority || '普通',
+    source_url: item.source_url || '',
+    finish_date: item.finish_date || '',
     note: item.note || ''
   });
   dialogVisible.value = true;
@@ -112,11 +127,19 @@ onMounted(loadItems);
         <el-table-column prop="title" label="标题" min-width="180" />
         <el-table-column prop="type" label="类型" width="100" />
         <el-table-column prop="status" label="状态" width="110" />
+        <el-table-column prop="priority" label="优先级" width="100">
+          <template #default="{ row }">
+            <el-tag :type="row.priority === '高' ? 'danger' : row.priority === '低' ? 'info' : 'success'">
+              {{ row.priority }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column prop="rating" label="评分" width="150">
           <template #default="{ row }">
             <el-rate :model-value="row.rating" disabled />
           </template>
         </el-table-column>
+        <el-table-column prop="finish_date" label="完成日期" width="130" />
         <el-table-column prop="note" label="备注" min-width="180" show-overflow-tooltip />
         <el-table-column label="操作" width="170" fixed="right">
           <template #default="{ row }">
@@ -127,7 +150,7 @@ onMounted(loadItems);
       </el-table>
     </div>
 
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="520px">
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="620px">
       <el-form label-position="top">
         <el-form-item label="标题">
           <el-input v-model="form.title" placeholder="例如：深入浅出 Vue.js" />
@@ -147,8 +170,22 @@ onMounted(loadItems);
             <el-radio-button label="已完成" />
           </el-radio-group>
         </el-form-item>
+        <el-form-item label="优先级">
+          <el-segmented v-model="form.priority" :options="['低', '普通', '高']" />
+        </el-form-item>
         <el-form-item label="评分">
           <el-rate v-model="form.rating" />
+        </el-form-item>
+        <el-form-item label="来源链接">
+          <el-input v-model="form.source_url" placeholder="https://example.com" />
+        </el-form-item>
+        <el-form-item label="完成日期">
+          <el-date-picker
+            v-model="form.finish_date"
+            type="date"
+            value-format="YYYY-MM-DD"
+            placeholder="选择完成日期"
+          />
         </el-form-item>
         <el-form-item label="备注">
           <el-input v-model="form.note" type="textarea" :rows="3" />
