@@ -25,11 +25,8 @@ textarea {
 }
 
 .auth-shell {
-  display: grid;
-  grid-template-columns: minmax(320px, 0.95fr) minmax(360px, 1fr);
-  align-items: center;
-  gap: 48px;
-  padding: 48px clamp(24px, 6vw, 96px);
+  display: block;
+  padding: 0;
   background:
     linear-gradient(120deg, rgba(15, 23, 42, 0.58), rgba(8, 47, 73, 0.46)),
     url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1800&q=82") center/cover;
@@ -150,6 +147,11 @@ textarea {
 .main-panel {
   padding: 34px;
   overflow: auto;
+}
+
+.auth-shell .main-panel {
+  min-height: 100vh;
+  padding: 0;
 }
 
 .page-head {
@@ -284,9 +286,12 @@ textarea {
 }
 
 .auth-page {
-  min-height: auto;
-  display: block;
-  padding: 24px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(360px, 480px);
+  align-items: center;
+  gap: clamp(28px, 6vw, 84px);
+  padding: clamp(28px, 6vw, 76px);
 }
 
 .auth-copy {
@@ -320,9 +325,8 @@ textarea {
 }
 
 .auth-card {
-  width: min(430px, 100%);
-  margin-left: auto;
-  padding: 32px;
+  width: 100%;
+  padding: 34px;
   border-color: rgba(255, 255, 255, 0.7);
   box-shadow: 0 28px 70px rgba(15, 23, 42, 0.18);
 }
@@ -381,8 +385,12 @@ textarea {
   }
 
   .auth-shell {
+    padding: 0;
+  }
+
+  .auth-page {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 24px;
     padding: 28px 18px;
   }
 
@@ -403,10 +411,6 @@ textarea {
 
   .main-panel {
     padding: 18px;
-  }
-
-  .auth-card {
-    margin: 0;
   }
 
   .auth-copy h1 {

@@ -87,6 +87,13 @@ async function ensureSchema(db: D1Database) {
   if (!names.has('priority')) await db.prepare("ALTER TABLE items ADD COLUMN priority TEXT NOT NULL DEFAULT '普通'").run();
   if (!names.has('source_url')) await db.prepare('ALTER TABLE items ADD COLUMN source_url TEXT').run();
   if (!names.has('finish_date')) await db.prepare('ALTER TABLE items ADD COLUMN finish_date TEXT').run();
+  const defaultAdmin = await db.prepare('SELECT id FROM users WHERE username = ?').bind('admin').first<{ id: number }>();
+  if (!defaultAdmin) {
+    await db
+      .prepare('INSERT INTO users (username, password_hash, role, disabled) VALUES (?, ?, ?, 0)')
+      .bind('admin', await hashPassword('Admin123456'), 'admin')
+      .run();
+  }
   schemaReady = true;
 }
 

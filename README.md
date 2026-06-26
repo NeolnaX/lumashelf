@@ -9,6 +9,15 @@ pnpm install
 pnpm dev
 ```
 
+## 默认管理员账号
+
+系统会自动确保存在一个默认管理员账号，方便本地演示和课程验收：
+
+```text
+用户名：admin
+密码：Admin123456
+```
+
 ## Cloudflare D1 初始化
 
 ```bash
