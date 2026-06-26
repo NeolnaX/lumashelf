@@ -5,4 +5,4 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "lumashelf-db"
-database_id = "replace-with-your-cloudflare-d1-id"
+database_id = "50608591-d38c-4c0c-a7f8-c3533e82193c"
