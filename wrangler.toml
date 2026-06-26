@@ -1,0 +1,8 @@
+name = "lumashelf"
+compatibility_date = "2025-07-18"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lumashelf-db"
+database_id = "replace-with-your-cloudflare-d1-id"
